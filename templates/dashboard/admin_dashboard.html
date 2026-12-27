@@ -1,0 +1,100 @@
+
+{% extends 'dashboard/admin_base.html' %}
+
+{% block title %}Dashboard | The Boutique{% endblock %}
+{% block page_heading %}Dashboard Overview{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-welcome">
+    <div>
+        <h3>Welcome back, {{ request.user.username }}!</h3>
+        <p>Here's what's happening with your boutique today.</p>
+    </div>
+    <div class="welcome-icon">♧</div>
+</div>
+
+<!-- Statistics cards -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon product-icon">♧</div>
+        <div>
+            <p>Total Products</p>
+            <h3>{{ total_products }}</h3>
+            <small>Products in your store</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon order-icon">▤</div>
+        <div>
+            <p>Total Orders</p>
+            <h3>{{ total_orders }}</h3>
+            <small>Orders received</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon customer-icon">♙</div>
+        <div>
+            <p>Total Customers</p>
+            <h3>{{ total_customers }}</h3>
+            <small>Registered customers</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon revenue-icon">₹</div>
+        <div>
+            <p>Total Revenue</p>
+            <h3>₹{{ total_revenue|floatformat:2 }}</h3>
+            <small>Recorded order amount</small>
+        </div>
+    </div>
+
+</div>
+
+<!-- Recent orders -->
+<div class="dashboard-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h4>Recent Orders</h4>
+            <p>Latest orders received by your boutique</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.customer_name }}</td>
+                    <td>₹{{ order.total_amount }}</td>
+                    <td>{{ order.created_at|date:"d M Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-orders">
+                        No orders have been received yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

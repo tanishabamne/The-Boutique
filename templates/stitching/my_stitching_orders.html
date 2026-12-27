@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}My Stitching Orders{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <h2>My Stitching Bookings</h2>
+
+    {% for order in orders %}
+
+        <div class="card p-4 mb-3">
+
+            <h5>Booking #{{ order.id }}</h5>
+
+            <p>Attire: {{ order.attire }}</p>
+
+            <p>
+                Fabric:
+                {{ order.get_fabric_option_display }}
+            </p>
+
+            <p>
+                Booking Date:
+                {{ order.created_at|date:"d M Y" }}
+            </p>
+
+            <p>
+                Current Status:
+                <strong>{{ order.get_status_display }}</strong>
+            </p>
+
+            <p>
+                Stitching Charges:
+                ₹{{ order.stitching_charges }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>You haven't placed any stitching bookings yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

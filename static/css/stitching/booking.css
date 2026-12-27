@@ -1,0 +1,84 @@
+.booking-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #fffafa;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px #eadde1;
+}
+
+.booking-container h2 {
+    color: #702c46;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.booking-container > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.booking-container h4 {
+    color: #702c46;
+    margin-top: 30px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #eadde1;
+    padding-bottom: 10px;
+}
+
+.booking-container label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.booking-container input,
+.booking-container select,
+.booking-container textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfcbd3;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+.booking-container input:focus,
+.booking-container select:focus,
+.booking-container textarea:focus {
+    border-color: #702c46;
+}
+
+.measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.booking-container button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 14px;
+    border: none;
+    background: #702c46;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.booking-container button:hover {
+    background: #913d5d;
+}
+
+@media(max-width: 600px) {
+    .measurement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-container {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+}

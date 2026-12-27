@@ -1,0 +1,114 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="stitching-admin">
+
+    <div class="stitching-header">
+        <div>
+            <h2>Stitching Orders</h2>
+            <p>Manage customer stitching bookings.</p>
+        </div>
+    </div>
+
+    <!-- Search and status filter -->
+    <form method="GET" class="stitching-filter">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search customer or booking ID..."
+            value="{{ search }}"
+        >
+
+        <select name="status">
+            <option value="">All Statuses</option>
+
+            {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'stitching_order_list' %}">Reset</a>
+
+    </form>
+
+    <!-- All stitching bookings -->
+    <div class="stitching-table-wrapper">
+
+        <table class="stitching-table">
+
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Attire</th>
+                    <th>Fabric</th>
+                    <th>Charges</th>
+                    <th>Status</th>
+                    <th>Booking Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+                    <td>#{{ order.id }}</td>
+
+                    <td>
+                        {{ order.customer.get_full_name|default:order.customer.username }}
+                        <br>
+                        <small>{{ order.customer.email }}</small>
+                    </td>
+
+                    <td>{{ order.attire }}</td>
+
+                    <td>{{ order.get_fabric_option_display }}</td>
+
+                    <td>₹{{ order.stitching_charges }}</td>
+
+                    <td>
+                        <span class="stitching-status">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>{{ order.created_at|date:"d M Y" }}</td>
+
+                    <td>
+                        <a
+                            href="{% url 'stitching_order_detail' order.id %}"
+                            class="stitching-view-btn">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="stitching-empty">
+                        No stitching bookings found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

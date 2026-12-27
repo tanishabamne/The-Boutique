@@ -1,0 +1,178 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="about-page">
+
+    <!-- 1. Hero section -->
+    <section class="about-hero">
+        <img src="{% static 'images/about-bg.jpg' %}" alt="Boutique fashion model">
+
+        <div class="about-hero-overlay">
+            <span>WELCOME TO OUR WORLD</span>
+            <h1>Where Fashion Meets Elegance</h1>
+            <p>Discover your style. Celebrate your individuality.</p>
+            <a href="{% url 'women' %}" class="about-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- 2. Our story -->
+    <section class="about-story">
+        <div class="story-image">
+            <img src="{% static 'images/about-store.jpg' %}" alt="Our boutique store">
+        </div>
+
+        <div class="story-content">
+            <span class="about-label">OUR STORY</span>
+            <h2>A Boutique That Celebrates You</h2>
+
+            <p>
+                Welcome to our boutique, a destination where fashion,
+                creativity and elegance come together.
+                We believe that clothing is more than just an outfit;
+                it is a beautiful expression of your personality.
+            </p>
+
+            <p>
+                Our collection brings together traditional Indian
+                fashion and modern trends. From elegant kurtis and
+                Punjabi suits to lehengas, shararas and western outfits,
+                we aim to offer something special for every occasion.
+            </p>
+
+            <p>
+                We focus on bringing you carefully selected designs,
+                beautiful styles and a comfortable shopping experience.
+                Our goal is to make every customer feel confident
+                in what they wear.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Our collections -->
+    <section class="about-collections">
+        <div class="about-heading">
+            <span class="about-label">EXPLORE OUR WORLD</span>
+            <h2>Fashion For Every Occasion</h2>
+            <p>From everyday elegance to unforgettable celebrations.</p>
+        </div>
+
+        <div class="collection-grid">
+
+            <div class="collection-card">
+                <img src="{% static 'images/about-mens 2.jpg' %}" alt="Men's fashion">
+                <h3>Men's Collection</h3>
+                <p>Smart and stylish outfits for modern fashion preferences.</p>
+            </div>
+
+            <div class="collection-card">
+                <img src="{% static 'images/about-ethenic1.jpg' %}" alt="Ethnic fashion">
+                <h3>Ethnic Wear</h3>
+                <p>Traditional outfits with beautiful designs and timeless charm.</p>
+            </div>
+
+            <div class="collection-card">
+                <img src="{% static 'images/about-womens 3.png' %}" alt="Women's fashion">
+                <h3>Women's Fashion</h3>
+                <p>Elegant styles for everyday wear, parties and special occasions.</p>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- 4. Mission and vision -->
+    <section class="about-values">
+        <div class="about-heading">
+            <span class="about-label">WHAT WE BELIEVE</span>
+            <h2>Our Mission & Vision</h2>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <span>01</span>
+                <h3>Our Mission</h3>
+                <p>
+                    To make quality fashion accessible and help every
+                    customer express their unique personality through clothing.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <span>02</span>
+                <h3>Our Vision</h3>
+                <p>
+                    To become a trusted fashion destination known for
+                    creativity, quality and a memorable shopping experience.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Custom stitching -->
+    <section class="about-stitching">
+        <div class="stitching-content">
+            <span class="about-label">MADE JUST FOR YOU</span>
+            <h2>Your Style, Your Measurements</h2>
+            <p>
+                We believe the perfect outfit should reflect your personal
+                style. Our custom stitching service lets you choose your
+                preferred design, fabric and measurements.
+            </p>
+            <a href="{% static '/images/about-measurement.jpg' %}" class="about-btn">
+                Explore Stitching
+            </a>
+        </div>
+
+        <div class="stitching-image">
+            <img src="{% static 'images/about-m.jpg' %}" alt="Custom dress stitching">
+        </div>
+    </section>
+
+    <!-- 6. Why choose us -->
+    <section class="about-why">
+        <div class="about-heading">
+            <span class="about-label">THE BOUTIQUE DIFFERENCE</span>
+            <h2>Why Choose Us?</h2>
+            <p>Because your style deserves special attention.</p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <h3>Unique Styles</h3>
+                <p>Fashion choices for different tastes and occasions.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Quality Focus</h3>
+                <p>Carefully selected styles with attention to detail.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Custom Stitching</h3>
+                <p>Personalized outfits based on your preferences.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Customer Care</h3>
+                <p>We value your trust and shopping experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Closing banner -->
+    <section class="about-closing">
+        <h2>Feel Beautiful. Feel Confident. Be Yourself.</h2>
+        
+        <p>Find the style that tells your story.</p>
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="product-form-container">
+
+    <h2>{{ page_title }}</h2>
+    <p>Add or update your boutique product details.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <!-- Show form validation errors -->
+        {% if form.errors %}
+            <div class="form-errors">
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-field">
+            <label>Product Name</label>
+            {{ form.name }}
+        </div>
+
+        <div class="form-field">
+            <label>Category (Men / Women)</label>
+            {{ form.category }}
+        </div>
+
+        <div class="form-field">
+            <label>Description</label>
+            {{ form.description }}
+        </div>
+
+        <div class="form-field">
+            <label>Price</label>
+            {{ form.price }}
+        </div>
+
+        <div class="form-field">
+            <label>Product Image</label>
+            {{ form.image }}
+        </div>
+
+        <div class="form-buttons">
+
+            <button type="submit" class="admin-save-btn">
+                Save Product
+            </button>
+
+            <a href="{% url 'product_list' %}" class="admin-cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

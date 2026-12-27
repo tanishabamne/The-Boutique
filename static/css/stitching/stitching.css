@@ -1,0 +1,83 @@
+.stitching-hero {
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #f8e8ed, #fff8f8);
+}
+
+.stitching-content {
+    max-width: 700px;
+}
+
+.stitching-content h1 {
+    color: #702c46;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.stitching-content p {
+    color: #765b65;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.stitching-content a {
+    display: inline-block;
+    background: #702c46;
+    color: white;
+    padding: 13px 30px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.stitching-services {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.stitching-services h2 {
+    color: #702c46;
+    margin-bottom: 35px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    padding: 30px 18px;
+    background: #fff8f8;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ead9df;
+}
+
+.service-card h3 {
+    color: #702c46;
+}
+
+.service-card p {
+    color: #777;
+    line-height: 1.6;
+}
+
+@media(max-width: 768px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stitching-content h1 {
+        font-size: 30px;
+    }
+}
+
+@media(max-width: 480px) {
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,129 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Custom Stitching{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/stitching/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="alert alert-danger">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<div class="booking-container">
+
+    <h2>Custom Stitching Booking</h2>
+    <p>Get your perfect outfit stitched by our boutique.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+    
+
+        <h4>1. Choose Your Attire</h4>
+
+        <label>Dress Type</label>
+        <select name="attire" required>
+            <option value="">Select Attire</option>
+            <option value="Kurti">Kurti</option>
+            <option value="Blouse">Blouse</option>
+            <option value="Salwar Suit">Salwar Suit</option>
+            <option value="Lehenga">Lehenga</option>
+            <option value="Gown">Gown</option>
+            <option value="Sharara">Sharara</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <h4>2. Fabric Option</h4>
+
+        <label>Choose Fabric</label>
+        <select name="fabric_option" required>
+            <option value="">Select Fabric Option</option>
+            <option value="own">I Have My Own Fabric</option>
+            <option value="boutique">Use Boutique Fabric</option>
+        </select>
+
+        <h4>3. Measurements</h4>
+
+        <label>Measurement Unit</label>
+        <select name="unit">
+            <option value="inches">Inches</option>
+            <option value="cm">Centimeters</option>
+        </select>
+
+        <div class="measurement-grid">
+
+            <div>
+                <label>Bust</label>
+                <input type="number" name="bust" step="0.01" min="0" required>
+            </div>
+
+            <div>
+                <label>Waist</label>
+                <input type="number" name="waist" step="0.01" min="0" required>
+            </div>
+
+            <div>
+                <label>Hip</label>
+                <input type="number" name="hip" step="0.01" min="0" required>
+            </div>
+
+            <div>
+                <label>Shoulder</label>
+                <input type="number" name="shoulder" step="0.01" min="0" required>
+            </div>
+
+            <div>
+                <label>Sleeve Length</label>
+                <input type="number" name="sleeve_length" step="0.01" min="0" required>
+            </div>
+
+            <div>
+                <label>Dress Length</label>
+                <input type="number" name="dress_length" step="0.01" min="0" required>
+            </div>
+
+        </div>
+
+        <label>Neck Design / Details</label>
+        <input type="text" name="neck" placeholder="e.g. Round neck, V neck">
+
+        <h4>4. Upload Reference Design</h4>
+
+        <input type="file" name="design_image" accept="image/*">
+
+        <label>Additional Instructions</label>
+        <textarea name="instructions" rows="4"
+            placeholder="Describe your preferred design..."></textarea>
+
+        <h4>5. Pickup & Delivery Details</h4>
+
+        <label>Pickup Address</label>
+        <textarea name="pickup_address" required></textarea>
+
+
+        <label for="booking_date">Preferred Pickup Date</label>
+
+        <input
+            type="date"
+            name="pickup_date"
+            id="pickup_date"
+            min="{% now 'Y-m-d' %}"
+            required
+        />
+
+        <label>Delivery Address</label>
+        <textarea name="delivery_address" required></textarea>
+
+        <button type="submit">Submit Stitching Request</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

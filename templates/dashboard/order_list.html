@@ -1,0 +1,117 @@
+
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Main order management container -->
+<div class="admin-orders">
+
+    <!-- Page heading -->
+    <div class="orders-header">
+        <div>
+            <h2>Order Management</h2>
+            <p>Manage and track customer orders.</p>
+        </div>
+    </div>
+
+    <!-- Search and status filter form -->
+    <form method="GET" class="orders-filter">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by customer, email or order ID..."
+            value="{{ search }}"
+        >
+
+        <select name="status">
+            <option value="">All Statuses</option>
+
+            {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'order_list' %}">Reset</a>
+
+    </form>
+
+    <!-- Customer orders table -->
+    <div class="orders-table-wrapper">
+
+        <table class="orders-table">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+                    <td>#{{ order.id }}</td>
+
+                    <td>{{ order.customer_name }}</td>
+
+                    <td>{{ order.email }}</td>
+
+                    <td>{{ order.phone }}</td>
+
+                    <td>₹{{ order.total_amount|floatformat:2 }}</td>
+
+                    <td>
+                        <span class="order-status">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>{{ order.created_at|date:"d M Y" }}</td>
+
+                    <td>
+                        <a
+                            href="{% url 'order_detail' order.id %}"
+                            class="order-view-btn">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="orders-empty">
+                        No orders found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

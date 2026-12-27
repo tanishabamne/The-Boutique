@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="contact-page">
+
+    <!-- Contact hero section -->
+    <section class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you. Let's connect!</p>
+    </section>
+
+    <!-- Contact form and details -->
+    <section class="contact-container">
+
+        <div class="contact-info">
+            <span>GET IN TOUCH</span>
+            <h2>Let's Talk Fashion</h2>
+            <p>Have questions about our collections, orders or custom stitching? Contact us.</p>
+
+            <div class="contact-detail">
+                <h4>Address</h4>
+                <p>Your Boutique Address</p>
+            </div>
+
+            <div class="contact-detail">
+                <h4>Phone</h4>
+                <p>+91 XXXXX XXXXX</p>
+            </div>
+
+            <div class="contact-detail">
+                <h4>Email</h4>
+                <p>info@theboutique.com</p>
+            </div>
+
+            <div class="contact-detail">
+                <h4>Working Hours</h4>
+                <p>Monday - Saturday: 10 AM - 7 PM</p>
+            </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="text" name="name"
+                       placeholder="Your Name" required>
+
+                <input type="email" name="email"
+                       placeholder="Your Email" required>
+
+                <input type="tel" name="phone"
+                       placeholder="Phone Number">
+
+
+
+<!-- Any message -->
+
+                <textarea name="message"
+                          placeholder="Write your message..."
+                          rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

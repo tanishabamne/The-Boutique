@@ -1,0 +1,77 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customers.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="order-page">
+
+    <h2>Customer Management</h2>
+    <p>View registered boutique customers.</p>
+
+    <!-- Search customers -->
+    <form method="GET" class="order-filters">
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search name, username or email..."
+        >
+        <button type="submit">Search</button>
+        <a href="{% url 'customer_list' %}">Reset</a>
+    </form>
+
+    <div class="order-table-wrapper">
+        <table class="order-table">
+
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Joined Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>#{{ customer.id }}</td>
+
+                    <td>
+                        {{ customer.first_name|default:"Not provided" }}
+                    </td>
+
+                    <td>{{ customer.username }}</td>
+                    <td>{{ customer.email }}</td>
+
+                    <td>{{ customer.date_joined|date:"d M Y" }}</td>
+
+                    <td>
+                        <a href="{% url 'customer_detail' customer.id %}"
+                           class="order-view-btn">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6">No customers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

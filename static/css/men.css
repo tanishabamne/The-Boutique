@@ -1,0 +1,57 @@
+
+/* Men's collection banner */
+
+.men-banner {
+    background: #f3e5e8;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.men-banner h1 {
+    color: #702c46;
+    font-size: 42px;
+    font-weight: 600;
+}
+
+.men-banner p {
+    color: #765b63;
+    font-size: 18px;
+}
+
+/* Product card */
+
+.men-card {
+    height: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    transition: transform 0.3s;
+}
+
+.men-card:hover {
+    transform: translateY(-5px);
+}
+
+.men-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.men-card-body {
+    padding: 18px;
+}
+
+.men-card-body h5 {
+    color: #702c46;
+}
+
+.men-card-body p {
+    color: #777;
+    font-size: 14px;
+}
+
+.men-card-body h6 {
+    font-weight: bold;
+}

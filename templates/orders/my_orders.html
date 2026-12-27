@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Orders | Boutique{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+
+    <h2 class="mb-4">My Orders ♡</h2>
+
+    <!-- PRODUCT ORDERS -->
+    <h3 class="mb-3">Product Orders</h3>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between flex-wrap">
+                    <h5>Order #{{ order.id }}</h5>
+                    <span class="badge bg-secondary">
+                        {{ order.status }}
+                    </span>
+                </div>
+
+                <p class="text-muted">
+                    Date: {{ order.created_at|date:"d M Y" }}
+                </p>
+
+                <hr>
+
+                {% for item in order.items.all %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>
+                        {{ item.product.name }} × {{ item.quantity }}
+                    </span>
+                    <span>₹{{ item.price }}</span>
+                </div>
+                {% endfor %}
+
+                <hr>
+
+                <h6 class="text-end">
+                    Total: ₹{{ order.total_amount }}
+                </h6>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+        <p>No product orders found.</p>
+    {% endif %}
+
+
+    <!-- STITCHING BOOKINGS -->
+    <hr class="my-5">
+
+    <h3 class="mb-3">My Stitching Bookings ♡</h3>
+
+    {% if stitching_orders %}
+
+        {% for booking in stitching_orders %}
+
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between flex-wrap">
+                    <h5>Booking #{{ booking.id }}</h5>
+
+                    <span class="badge bg-secondary">
+                        {{ booking.status }}
+                    </span>
+                </div>
+
+                <p class="text-muted">
+                    Booking Date:
+                    {{ booking.created_at|date:"d M Y" }}
+                </p>
+
+                <hr>
+
+                <p>
+                    <strong>Attire:</strong>
+                    {{ booking.attire }}
+                </p>
+
+                <p>
+                    <strong>Fabric:</strong>
+                    {{ booking.fabric_option }}
+                </p>
+
+                <p>
+                    <strong>Pickup Date:</strong>
+                    {{ booking.pickup_date|date:"d M Y" }}
+                </p>
+
+                <p>
+                    <strong>Pickup Address:</strong>
+                    {{ booking.pickup_address }}
+                </p>
+
+                <p>
+                    <strong>Delivery Address:</strong>
+                    {{ booking.delivery_address }}
+                </p>
+
+                <p>
+                    <strong>Stitching Charges:</strong>
+                    ₹{{ booking.stitching_charges }}
+                </p>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+        <p>No stitching bookings found.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

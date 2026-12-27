@@ -1,0 +1,1062 @@
+/* General layout */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff8f8;
+    font-family: Arial, sans-serif;
+    color: #38232b;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sticky Admin Sidebar */
+.admin-layout .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    overflow-y: auto;
+
+    background: #542338;
+    color: white;
+    padding: 25px 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 9999;
+}
+
+/* Main content */
+.admin-layout .admin-main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    min-width: 0;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 30px;
+    border-bottom: 1px solid rgba(255,255,255,.15); 
+}
+
+.admin-brand > span {
+    font-size: 35px;
+    color: #f2c5d1;
+}
+
+.admin-brand h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 0;
+}
+
+.admin-brand small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #e7bdca;
+}
+
+.sidebar-heading {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #d5aebb;
+    margin: 30px 12px 15px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-nav a {
+    color: #f8e9ee;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.admin-nav a span {
+    display: inline-block;
+    width: 28px;
+    font-size: 17px;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background: #85445f;
+    color: white;
+}
+
+.admin-nav a.disabled-link {
+    opacity: .65;
+    cursor: default;
+}
+
+.admin-nav a.disabled-link:hover {
+    background: transparent;
+}
+
+/* Sidebar bottom */
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 8px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    background: #f0c4d1;
+    color: #542338;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.admin-user strong,
+.admin-user small {
+    display: block;
+}
+
+.admin-user small {
+    color: #e3bdc9;
+    margin-top: 4px;
+}
+
+.admin-logout {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #a76d84;
+    border-radius: 8px;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.admin-logout:hover {
+    background: #85445f;
+}
+
+/* Main area */
+.admin-main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    min-width: 0;
+}
+
+.admin-topbar {
+    min-height: 95px;
+    padding: 20px 35px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0e1e6;
+}
+
+.admin-topbar h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #542338;
+    margin: 0 0 5px;
+}
+
+.admin-topbar p {
+    color: #927e86;
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-top-user {
+    background: #fff1f4;
+    color: #702c46;
+    padding: 11px 17px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.admin-content {
+    padding: 32px 35px;
+}
+
+/* Welcome banner */
+.dashboard-welcome {
+    background: linear-gradient(110deg, #6c304a, #a45e78);
+    color: white;
+    border-radius: 15px;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.dashboard-welcome h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+    color: #f5dce5;
+    font-size: 13px;
+    margin: 0;
+}
+
+.welcome-icon {
+    font-size: 55px;
+    color: #f3cbd7;
+}
+
+/* Statistics cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #f2e3e8;
+    border-radius: 13px;
+    padding: 22px 17px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(80,30,50,.04);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.product-icon {
+    background: #fce9ef;
+    color: #8c3657;
+}
+
+.order-icon {
+    background: #fdf0df;
+    color: #b47732;
+}
+
+.customer-icon {
+    background: #e9efff;
+    color: #5369a8;
+}
+
+.revenue-icon {
+    background: #e6f5ec;
+    color: #34845a;
+}
+
+.stat-card p {
+    color: #907b84;
+    font-size: 12px;
+    margin: 0 0 7px;
+}
+
+.stat-card h3 {
+    color: #542338;
+    font-size: 23px;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    color: #a4939a;
+    font-size: 10px;
+}
+
+/* Recent orders panel */
+.dashboard-panel {
+    background: white;
+    border: 1px solid #f1e2e7;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(80,30,50,.04);
+}
+
+.panel-heading {
+    margin-bottom: 20px;
+}
+
+.panel-heading h4 {
+    color: #542338;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.panel-heading p {
+    color: #9a858e;
+    font-size: 12px;
+    margin: 0;
+}
+
+.admin-table {
+    margin: 0;
+    vertical-align: middle;
+}
+
+.admin-table thead th {
+    background: #fff5f7;
+    color: #702c46;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 14px;
+    border-bottom: 1px solid #f0dfe5;
+}
+
+.admin-table tbody td {
+    color: #59434c;
+    font-size: 13px;
+    padding: 15px 14px;
+}
+
+.empty-orders {
+    text-align: center;
+    color: #9a858e !important;
+    padding: 30px !important;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .admin-sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 18px 10px;
+    }
+    .admin-main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+    }
+
+    .admin-layout .admin-sidebar {
+        width: 190px;
+        min-width: 190px;
+    }
+
+    .admin-layout .admin-main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+    }
+    .admin-content {
+        padding: 20px 14px;
+    }
+
+    .admin-topbar {
+        padding: 18px;
+    }
+
+    .admin-top-user {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));    }
+
+    .dashboard-welcome {
+        padding: 20px;
+    }
+}
+
+
+
+
+/* Product management page */
+.product-management {
+    padding: 10px;
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.product-header h2,
+.product-form-container h2 {
+    color: #57283b;
+    margin-bottom: 8px;
+}
+
+.product-header p,
+.product-form-container > p {
+    color: #806d74;
+}
+
+/* Add product button */
+.admin-add-btn,
+.admin-save-btn {
+    background: #87344f;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-add-btn:hover,
+.admin-save-btn:hover {
+    background: #5e2339;
+    color: white;
+}
+
+/* Product table */
+.product-table-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #f0dce3;
+}
+
+.product-table th {
+    color: #57283b;
+    background: #fff6f8;
+}
+
+.admin-product-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #fff6f8;
+}
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-actions form {
+    margin: 0;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #f5dce5;
+    color: #57283b;
+}
+
+.delete-btn {
+    background: #87344f;
+    color: white;
+}
+
+.empty-products {
+    text-align: center !important;
+    color: #806d74;
+}
+
+/* Add/Edit form */
+.product-form-container {
+    background: white;
+    max-width: 750px;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.form-field {
+    margin-top: 20px;
+}
+
+.form-field label {
+    display: block;
+    color: #57283b;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ead5dd;
+    border-radius: 5px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.admin-cancel-btn {
+    padding: 12px 20px;
+    background: #f5dce5;
+    color: #57283b;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.admin-message {
+    background: #f5e8ed;
+    color: #57283b;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.form-errors {
+    background: #fff0f0;
+    color: #a12626;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    .product-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-form-container {
+        padding: 18px;
+    }
+}
+
+/* =====================================
+   CUSTOMER MANAGEMENT PAGE
+===================================== */
+
+/* Customer page main container */
+.admin-customers {
+    padding: 25px;
+}
+
+/* Customer page heading */
+.customers-header {
+    margin-bottom: 25px;
+}
+
+.customers-header h2 {
+    color: #54263b;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.customers-header p {
+    color: #88727c;
+    margin-top: 5px;
+}
+
+/* Customer search form */
+.customers-filter {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.customers-filter input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 15px;
+    border: 1px solid #e6ccd7;
+    border-radius: 8px;
+    outline: none;
+}
+
+.customers-filter input:focus {
+    border-color: #9b4965;
+}
+
+/* Customer table wrapper */
+.customers-table-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    overflow-x: auto;
+    box-shadow: 0 3px 15px rgba(80, 30, 50, 0.06);
+}
+
+.customers-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.customers-table th {
+    background: #f8edf2;
+    color: #57283b;
+    padding: 14px;
+    text-align: left;
+}
+
+.customers-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f0e5e9;
+    color: #59434c;
+}
+
+.customers-table tr:hover {
+    background: #fff9fb;
+}
+
+/* Customer detail button */
+.customer-view-btn {
+    display: inline-block;
+    background: #71384f;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.customer-view-btn:hover {
+    background: #512438;
+    color: white;
+}
+
+/* Customer detail information card */
+.customer-detail-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(80, 30, 50, 0.06);
+    margin-bottom: 25px;
+}
+
+.customer-detail-card h3 {
+    color: #57283b;
+    margin-bottom: 18px;
+}
+
+.customer-detail-card p {
+    color: #66515a;
+    margin-bottom: 12px;
+}
+
+/* Stitching status update form */
+.stitching-update-form {
+    background: #fff7fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.stitching-update-form label {
+    display: block;
+    color: #57283b;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stitching-update-form input,
+.stitching-update-form select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e6ccd7;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+    .admin-customers,
+    .admin-stitching {
+        padding: 15px;
+    }
+
+    .customers-filter {
+        flex-direction: column;
+    }
+
+    .customers-filter input {
+        width: 100%;
+    }
+}
+
+/* ===================================
+   CUSTOMER DETAIL PAGE
+=================================== */
+
+/* Main customer detail container */
+.order-detail-page {
+    padding: 25px;
+}
+
+/* Customer detail heading */
+.order-detail-page > h2 {
+    color: #54263b;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Customer information and order cards */
+.order-detail-page .order-info-card {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(80, 30, 50, 0.07);
+}
+
+/* Card headings */
+.order-detail-page .order-info-card h3 {
+    color: #71384f;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* Customer information text */
+.order-detail-page .order-info-card p {
+    color: #66515a;
+    margin-bottom: 12px;
+}
+
+/* Back to customers button */
+.back-order-btn {
+    display: inline-block;
+    background: #71384f;
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.back-order-btn:hover {
+    background: #512438;
+    color: #ffffff;
+}
+
+/* Responsive customer detail page */
+@media (max-width: 768px) {
+    .order-detail-page {
+        padding: 15px;
+    }
+
+    .order-detail-page .order-info-card {
+        padding: 16px;
+    }
+}
+
+/* ===================================
+   STITCHING ADMIN MANAGEMENT
+=================================== */
+
+/* Main stitching page */
+.stitching-admin {
+    padding: 25px;
+    color: #49323a;
+}
+
+/* Page heading */
+.stitching-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.stitching-header h2 {
+    color: #54263b;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.stitching-header p {
+    color: #88727c;
+}
+
+/* Search and filter section */
+.stitching-filter {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.stitching-filter input,
+.stitching-filter select {
+    padding: 11px 14px;
+    border: 1px solid #e6ccd7;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+}
+
+.stitching-filter input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.stitching-filter input:focus,
+.stitching-filter select:focus {
+    border-color: #9b4965;
+}
+
+/* Search button */
+.stitching-filter button {
+    background: #71384f;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    cursor: pointer;
+}
+
+/* Reset link */
+.stitching-filter a {
+    color: #71384f;
+    text-decoration: none;
+    padding: 11px;
+}
+
+/* Table container */
+.stitching-table-wrapper {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 3px 15px rgba(80, 30, 50, 0.07);
+}
+
+/* Stitching orders table */
+.stitching-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.stitching-table th {
+    background: #f8edf2;
+    color: #57283b;
+    padding: 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.stitching-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f0e5e9;
+    color: #59434c;
+}
+
+.stitching-table tbody tr:hover {
+    background: #fff9fb;
+}
+
+/* Booking status */
+.stitching-status {
+    display: inline-block;
+    background: #f9eaf0;
+    color: #803d59;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* View details button */
+.stitching-view-btn,
+.stitching-back-btn {
+    display: inline-block;
+    background: #71384f;
+    color: #ffffff;
+    padding: 9px 14px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.stitching-view-btn:hover,
+.stitching-back-btn:hover {
+    background: #512438;
+    color: #ffffff;
+}
+
+/* Empty table message */
+.stitching-empty {
+    text-align: center;
+    padding: 25px !important;
+    color: #88727c !important;
+}
+
+/* Detail page cards layout */
+.stitching-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Individual detail cards */
+.stitching-detail-card {
+    background: #ffffff;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(80, 30, 50, 0.07);
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.stitching-detail-card h3 {
+    color: #71384f;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.stitching-detail-card p {
+    color: #66515a;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Uploaded design preview */
+.stitching-design-image {
+    display: block;
+    max-width: 100%;
+    width: 250px;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+/* Update booking section */
+.stitching-update-card {
+    margin-top: 10px;
+}
+
+.stitching-update-card label {
+    display: block;
+    color: #57283b;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+.stitching-update-card input,
+.stitching-update-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e6ccd7;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+}
+
+.stitching-update-card input:focus,
+.stitching-update-card select:focus {
+    border-color: #9b4965;
+}
+
+/* Save booking changes button */
+.stitching-save-btn {
+    background: #71384f;
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.stitching-save-btn:hover {
+    background: #512438;
+}
+
+/* Responsive stitching pages */
+@media (max-width: 768px) {
+    .stitching-admin {
+        padding: 15px;
+    }
+
+    .stitching-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stitching-detail-card {
+        padding: 17px;
+    }
+
+    .stitching-filter {
+        flex-direction: column;
+    }
+
+    .stitching-filter input,
+    .stitching-filter select,
+    .stitching-filter button {
+        width: 100%;
+    }
+}
+
+/* Highlight the currently selected sidebar menu */
+.admin-sidebar a.active {
+    background: #f7e4ec;
+    color: #71384f;
+    border-left: 4px solid #71384f;
+    font-weight: 700;
+}
+
+/* Keep the active menu highlighted on hover */
+.admin-sidebar a.active:hover {
+    background: #f2d9e3;
+    color: #57283b;
+}
+
+

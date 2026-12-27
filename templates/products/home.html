@@ -1,0 +1,151 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Boutique{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-background"></div>
+
+        <div class="hero-content">
+
+            <span class="eyebrow">WELCOME TO OUR BOUTIQUE</span>
+
+            <h1>
+                Your Style,<br>
+                Our Craft <span>♡</span>
+            </h1>
+
+            <p>
+                Explore the latest collection or<br>
+                get your own outfit stitched with care.
+            </p>
+
+            <div class="hero-actions">
+                <a href="/women/" class="btn-primary">
+                    Explore Collection <span>→</span>
+                </a>
+
+                <a href="/stitching/" class="btn-outline">
+                    Book Stitching <span>→</span>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-model">
+            <img src="{% static 'images/home_girl1.jpg' %}"
+     alt="Boutique Collection">
+        </div>
+
+    </section>
+
+
+    <!-- WOMEN AND MEN COLLECTION -->
+    <section class="collection-section">
+
+        <div class="category-cards">
+
+            <!-- WOMEN -->
+            <div class="category-card women-card">
+
+                <div class="category-picture">
+                    <img src="{% static 'images/women/dress5.jpg' %}"
+                    alt="Women Collection">
+                </div>
+
+                <div class="category-details">
+                    <h2>Women</h2>
+
+                    <p>
+                        Lehengas • Kurtis • Sarees<br>
+                        & More
+                    </p>
+
+                    <a href="/women/">Explore →</a>
+                </div>
+
+            </div>
+
+
+            <!-- MEN -->
+            <div class="category-card men-card">
+
+                <div class="category-picture men-placeholder">
+                    <img src="{% static 'images/men/img8.jpg' %}"
+                    alt="Women Collection">
+                    
+                </div>
+
+                <div class="category-details">
+                    <h2>Men</h2>
+
+                    <p>
+                        Shirts • Pants • Suits<br>
+                        & More
+                    </p>
+
+                    <a href="/men/">Explore →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHAT WE OFFER -->
+    <section class="home-services">
+
+        <div class="services-heading">
+            <span>WHAT WE OFFER</span>
+            <h2>A Beautiful Experience For You</h2>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-box">
+                <div class="service-icon">✂</div>
+                <h3>Custom Stitching</h3>
+                <p>
+                    Get your favourite outfit stitched
+                    according to your measurements.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">♡</div>
+                <h3>Ready Made</h3>
+                <p>
+                    Discover beautiful ready-made
+                    outfits for every occasion.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">♧</div>
+                <h3>Fabric Pickup</h3>
+                <p>
+                    Get your fabric collected directly
+                    from your doorstep.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

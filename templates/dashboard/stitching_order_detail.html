@@ -1,0 +1,154 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="stitching-admin">
+
+    <div class="stitching-header">
+        <div>
+            <h2>Stitching Booking #{{ order.id }}</h2>
+            <p>Complete booking information</p>
+        </div>
+
+        <a href="{% url 'stitching_order_list' %}" class="stitching-back-btn">
+            Back to Orders
+        </a>
+    </div>
+
+    <div class="stitching-detail-grid">
+
+        <!-- Customer information -->
+        <div class="stitching-detail-card">
+            <h3>Customer Information</h3>
+
+            <p><strong>Name:</strong>
+                {{ order.customer.get_full_name|default:order.customer.username }}
+            </p>
+
+            <p><strong>Username:</strong> {{ order.customer.username }}</p>
+            <p><strong>Email:</strong> {{ order.customer.email }}</p>
+        </div>
+
+        <!-- Dress information -->
+        <div class="stitching-detail-card">
+            <h3>Dress Information</h3>
+
+            <p><strong>Attire:</strong> {{ order.attire }}</p>
+
+            <p>
+                <strong>Fabric:</strong>
+                {{ order.get_fabric_option_display }}
+            </p>
+
+            <p>
+                <strong>Instructions:</strong>
+                {{ order.instructions|default:"No instructions provided." }}
+            </p>
+
+            {% if order.design_image %}
+                <p><strong>Uploaded Design:</strong></p>
+
+                <img
+                    src="{{ order.design_image.url }}"
+                    alt="Customer design"
+                    class="stitching-design-image"
+                >
+            {% else %}
+                <p>No design image uploaded.</p>
+            {% endif %}
+        </div>
+
+        <!-- Measurement information -->
+        <div class="stitching-detail-card">
+            <h3>Measurements</h3>
+
+            {% if measurement %}
+
+                <p><strong>Bust:</strong> {{ measurement.bust }} {{ measurement.unit }}</p>
+                <p><strong>Waist:</strong> {{ measurement.waist }} {{ measurement.unit }}</p>
+                <p><strong>Hip:</strong> {{ measurement.hip }} {{ measurement.unit }}</p>
+                <p><strong>Shoulder:</strong> {{ measurement.shoulder }} {{ measurement.unit }}</p>
+                <p><strong>Sleeve Length:</strong> {{ measurement.sleeve_length }} {{ measurement.unit }}</p>
+                <p><strong>Dress Length:</strong> {{ measurement.dress_length }} {{ measurement.unit }}</p>
+                <p><strong>Neck:</strong> {{ measurement.neck|default:"Not provided" }}</p>
+
+            {% else %}
+
+                <p>Measurement details are not available.</p>
+
+            {% endif %}
+        </div>
+
+        <!-- Pickup and delivery -->
+        <div class="stitching-detail-card">
+            <h3>Pickup & Delivery</h3>
+
+            <p><strong>Pickup Address:</strong></p>
+            <p>{{ order.pickup_address }}</p>
+
+            <p><strong>Delivery Address:</strong></p>
+            <p>{{ order.delivery_address }}</p>
+
+            <p>
+                <strong>Pickup Date:</strong>
+                {{ order.pickup_date|default:"Not scheduled" }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Admin update form -->
+    <div class="stitching-detail-card stitching-update-card">
+
+        <h3>Update Booking</h3>
+
+        <form
+            method="POST"
+            action="{% url 'update_stitching_status' order.id %}"
+        >
+
+            {% csrf_token %}
+
+            <label>Booking Status</label>
+
+            <select name="status" required>
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}"
+                        {% if order.status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Delivery Person</label>
+
+            <input
+                type="text"
+                name="delivery_boy"
+                value="{{ order.delivery_boy }}"
+                placeholder="Enter delivery person's name"
+            >
+
+            <label>Stitching Charges (₹)</label>
+
+            <input
+                type="number"
+                name="stitching_charges"
+                value="{{ order.stitching_charges }}"
+                min="0"
+                step="0.01"
+                required
+            >
+
+            <button type="submit" class="stitching-save-btn">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

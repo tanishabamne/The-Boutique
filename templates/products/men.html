@@ -1,0 +1,63 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Men's Collection | The Boutique{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/men.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="men-banner">
+    <h1>Men's Collection</h1>
+    <p>Discover Your Perfect Style</p>
+</section>
+
+<div class="container my-5">
+
+    <h2 class="text-center mb-4">Explore Men's Fashion</h2>
+
+    <div class="row g-4">
+
+        {% for product in products %}
+
+        <div class="col-md-4 col-lg-3">
+
+            <div class="men-card">
+
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}">
+
+                <div class="men-card-body">
+
+                    <h5>{{ product.name }}</h5>
+
+                    <p>{{ product.description|truncatewords:12 }}</p>
+
+                    <h6>₹{{ product.price }}</h6>
+
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="btn btn-dark w-100">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <h5>No men's products available yet.</h5>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

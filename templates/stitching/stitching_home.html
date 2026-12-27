@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Custom Stitching{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/stitching/stitching.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="stitching-hero">
+
+    <div class="stitching-content">
+        <h1>Designed By You, Stitched By Us</h1>
+
+        <p>
+            Choose your outfit, share your measurements
+            and let our expert tailors create your perfect attire.
+        </p>
+
+        <a href="{% url 'book_stitching' %}">
+            Book Your Stitching
+        </a>
+    </div>
+
+</section>
+
+<section class="stitching-services">
+
+    <h2>Our Custom Stitching Services</h2>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <h3>Custom Blouse</h3>
+            <p>Get your blouse stitched according to your measurements.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Designer Kurti</h3>
+            <p>Choose your preferred design and neckline.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Lehenga & Suits</h3>
+            <p>Custom ethnic wear made just for you.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Doorstep Service</h3>
+            <p>Fabric pickup and finished attire delivery.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

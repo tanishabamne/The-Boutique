@@ -1,0 +1,87 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customers.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="order-detail-page">
+
+    <h2>Customer Details</h2>
+
+    <div class="order-info-card">
+
+        <h3>Personal Information</h3>
+
+        <p>
+            <strong>Name:</strong>
+            {{ customer.first_name|default:"Not provided" }}
+        </p>
+
+        <p><strong>Username:</strong> {{ customer.username }}</p>
+        <p><strong>Email:</strong> {{ customer.email }}</p>
+
+        <p>
+            <strong>Joined:</strong>
+            {{ customer.date_joined|date:"d M Y" }}
+        </p>
+
+    </div>
+
+    <div class="order-info-card">
+
+        <h3>Customer Orders</h3>
+
+        <div class="order-table-wrapper">
+
+            <table class="order-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in customer_orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>₹{{ order.total_amount }}</td>
+                        <td>{{ order.status }}</td>
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            <a href="{% url 'order_detail' order.id %}"
+                               class="order-view-btn">
+                                View Order
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No orders placed yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <a href="{% url 'customer_list' %}" class="back-order-btn">
+        Back to Customers
+    </a>
+
+</div>
+
+{% endblock %}

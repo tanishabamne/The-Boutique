@@ -1,0 +1,301 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================
+   ADMIN LAYOUT
+========================================== */
+
+.admin-layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* ==========================================
+   ADMIN SIDEBAR - STICKY
+========================================== */
+.admin-sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 255px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 9999;
+}
+
+
+.admin-sidebar h3 {
+    color: white;
+    margin-bottom: 35px;
+}
+
+.admin-sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.admin-sidebar a:hover {
+    background: #a85b79;
+}
+
+
+
+/* ==========================================
+   ADMIN MAIN CONTENT
+========================================== */
+
+.admin-layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   DASHBOARD STATISTIC CARDS
+========================================== */
+
+.stat-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #ead9df;
+}
+
+.stat-card h6 {
+    color: #8b5269;
+}
+
+.stat-card h2 {
+    color: #702c46;
+}
+
+
+/* ==========================================
+   STITCHING ORDERS - ADMIN SECTION
+========================================== */
+
+.stitching-admin {
+    padding: 25px;
+    color: #49323a;
+}
+
+.stitching-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stitching-header h2 {
+    color: #6d3048;
+    margin-bottom: 5px;
+}
+
+.stitching-header p {
+    color: #888;
+    margin: 0;
+}
+
+
+/* ==========================================
+   SEARCH AND FILTER SECTION
+========================================== */
+
+.stitching-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stitching-filter input,
+.stitching-filter select,
+.stitching-detail-card input,
+.stitching-detail-card select {
+    padding: 11px;
+    border: 1px solid #e5cbd5;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+.stitching-filter input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.stitching-filter button,
+.stitching-save-btn {
+    background: #793b55;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 20px;
+    cursor: pointer;
+}
+
+.stitching-filter a,
+.stitching-back-btn {
+    color: #793b55;
+    text-decoration: none;
+    padding: 11px;
+}
+
+
+/* ==========================================
+   STITCHING ORDERS TABLE
+========================================== */
+
+.stitching-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.stitching-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.stitching-table th,
+.stitching-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #f0e5e9;
+}
+
+.stitching-table th {
+    background: #f8edf1;
+    color: #71364e;
+}
+
+.stitching-table td small {
+    color: #888;
+}
+
+.stitching-status {
+    background: #f8e9ef;
+    color: #793b55;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.stitching-view-btn {
+    display: inline-block;
+    background: #793b55;
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.stitching-empty {
+    text-align: center !important;
+    padding: 30px !important;
+    color: #888;
+}
+
+
+/* ==========================================
+   STITCHING BOOKING DETAILS
+========================================== */
+
+.stitching-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stitching-detail-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #f0e5e9;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.stitching-detail-card h3 {
+    color: #793b55;
+    margin-bottom: 18px;
+}
+
+.stitching-detail-card p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.stitching-design-image {
+    width: 180px;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+
+/* ==========================================
+   UPDATE BOOKING FORM
+========================================== */
+
+.stitching-update-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stitching-update-card label {
+    font-weight: 600;
+    color: #653449;
+}
+
+.stitching-save-btn {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .stitching-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stitching-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
