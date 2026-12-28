@@ -9,8 +9,9 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
-
 from pathlib import Path
+import os
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,12 +21,32 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-8ec7drav9*+ob-+lfn02l^qnqir$f0*k90+b9_$r^mkv0_5fv-'
+# SECRET_KEY = 'django-insecure-8ec7drav9*+ob-+lfn02l^qnqir$f0*k90+b9_$r^mkv0_5fv-'
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "local-development-only-key"
+)
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = []
+# DEBUG = True
+DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
+
+
+# ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".vercel.app",
+]
+
+# Allow secure form submissions from Vercel HTTPS domains.
+# This is used by Django's CSRF protection.
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.vercel.app",
+]
 
 
 # Application definition
@@ -126,23 +147,37 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# MAILERS = {
+#     'default': {
+#         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+#     },
+# }
+# Display outgoing emails in the development console.
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-STATIC_URL = 'static/'
+
+# STATIC FILE SETTINGS
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
+
+
+
+
+
+# MEDIA FILE SETTINGS
+
+# URL used to access uploaded media files.
 MEDIA_URL = '/media/'
+
+# Physical directory where uploaded files are stored.
 MEDIA_ROOT = BASE_DIR / 'media'
+
