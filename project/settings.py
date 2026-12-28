@@ -149,35 +149,18 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 
-
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-# MAILERS = {
-#     'default': {
-#         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-#     },
-# }
-# Display outgoing emails in the development console.
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
-
-# STATIC FILE SETTINGS
-
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
+# Folder where Django collects static files for deployment.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
+# Email settings
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
-
-# MEDIA FILE SETTINGS
-
-# URL used to access uploaded media files.
+# Media file settings
 MEDIA_URL = '/media/'
-
-# Physical directory where uploaded files are stored.
 MEDIA_ROOT = BASE_DIR / 'media'
-
