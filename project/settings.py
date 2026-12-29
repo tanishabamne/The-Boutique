@@ -23,29 +23,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 # SECRET_KEY = 'django-insecure-8ec7drav9*+ob-+lfn02l^qnqir$f0*k90+b9_$r^mkv0_5fv-'
 SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "local-development-only-key"
+    'DJANGO_SECRET_KEY',
+    'local-development-key-change-this'
 )
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
 
-# DEBUG = True
-DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
+DEBUG = False
 
-
-# ALLOWED_HOSTS = []
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    ".vercel.app",
-]
+ALLOWED_HOSTS = ['Tanishaaa.pythonanywhere.com']
 
 # Allow secure form submissions from Vercel HTTPS domains.
 # This is used by Django's CSRF protection.
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://*.vercel.app",
+    'https://Tanishaaa.pythonanywhere.com',
 ]
 
 
