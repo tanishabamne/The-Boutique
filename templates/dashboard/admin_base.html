@@ -75,6 +75,12 @@
     <span>✂️</span> Stitching Orders
 </a>
 
+<!-- Contact Messages -->
+<a href="{% url 'contact_message_list' %}"
+   class="{% if request.resolver_match.url_name == 'contact_message_list' or request.resolver_match.url_name == 'contact_message_detail' %}active{% endif %}">
+    <span>✉️</span> Contact Messages
+</a>
+
 
         </nav>
 

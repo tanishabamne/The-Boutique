@@ -42,4 +42,17 @@ urlpatterns = [
         views.update_stitching_status,
         name='update_stitching_status'
     ),
-    ]
+
+    # Contact Message Management
+    path(
+        'contact-messages/',
+        views.contact_message_list,
+        name='contact_message_list'
+    ),
+
+    path(
+        'contact-messages/<int:pk>/',
+        views.contact_message_detail,
+        name='contact_message_detail'
+    ),
+]

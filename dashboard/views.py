@@ -6,7 +6,7 @@ from django.contrib.auth.models import User
 from django.db.models import Sum ,Q
 from django.views.decorators.http import require_POST
 
-from products.models import Product
+from products.models import Product,ContactMessage
 from orders.models import Order
 
 from django.contrib import messages
@@ -411,3 +411,55 @@ def update_stitching_status(request, pk):
     messages.success(request, 'Stitching booking updated successfully!')
 
     return redirect('stitching_order_detail', pk=order.pk)
+
+
+# CONTACT MESSAGE MANAGEMENT
+
+# Display all customer contact messages
+@user_passes_test(is_admin, login_url='custom_admin_login')
+def contact_message_list(request):
+
+    contact_messages = ContactMessage.objects.all().order_by('-created_at')
+
+    search = request.GET.get('search', '').strip()
+
+    if search:
+        contact_messages = contact_messages.filter(
+            Q(name__icontains=search) |
+            Q(email__icontains=search) |
+            Q(subject__icontains=search)
+        )
+
+    return render(request, 'dashboard/contact_message_list.html', {
+        'contact_messages': contact_messages,
+        'search': search,
+    })
+
+
+# Display one contact message
+# @user_passes_test(is_admin, login_url='custom_admin_login')
+# def contact_message_detail(request, pk):
+
+#     contact_message = get_object_or_404(ContactMessage, pk=pk)
+
+#     # Mark message as read when admin opens it
+#     if not contact_message.is_read:
+#         contact_message.is_read = True
+#         contact_message.save(update_fields=['is_read'])
+
+#     return render(request, 'dashboard/contact_message_detail.html', {
+#         'contact_message': contact_message,
+#     })
+
+@user_passes_test(is_admin, login_url='custom_admin_login')
+def contact_message_detail(request, pk):
+
+    contact_message = get_object_or_404(ContactMessage, pk=pk)
+
+    if not contact_message.is_read:
+        contact_message.is_read = True
+        contact_message.save(update_fields=['is_read'])
+
+    return render(request, 'dashboard/contact_message_detail.html', {
+        'contact_message': contact_message,
+    })

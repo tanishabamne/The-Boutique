@@ -49,6 +49,14 @@
         <div class="contact-form">
             <h2>Send Us a Message</h2>
 
+            {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
             <form method="POST">
                 {% csrf_token %}
 
@@ -61,9 +69,12 @@
                 <input type="tel" name="phone"
                        placeholder="Phone Number">
 
+                <input type="text" name="subject"
+                       placeholder="Subject" required>
 
 
-<!-- Any message -->
+
+                      <!-- Any message -->
 
                 <textarea name="message"
                           placeholder="Write your message..."
